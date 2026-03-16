@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>跳转中...</title>
+    <title>扫码授权跳转</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -19,29 +19,30 @@
             background: #f8f8f8;
             border-radius: 8px;
         }
+        a {
+            color: #07c160;
+            text-decoration: none;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
-    <div class="tip" id="wechatTip" style="display:none;">
-        <p>⚠️ 请点击右上角「···」</p>
-        <p>选择「在浏览器中打开」，即可访问链接</p>
+    <div class="tip">
+        <p>📱 用浏览器扫一扫扫描授权码</p>
+        <p>扫完将<strong>直接跳转微信完成授权</strong></p>
+        <br>
+        <p>若未自动跳转，点击下方链接：</p>
+        <a id="jumpBtn" href="">微信授权</a>
     </div>
+
     <script>
-        // 你的微信目标跳转链接
-        const targetUrl = "https://mp.weixin.qq.com/mp/wapsafearcode?action=confirm_page&typeid=251&archeck_ticket=187236d0413d98f0b4fbb76176094d7a#wechat_redirect";
-        // 判断是否为微信内置浏览器
-        const isWechat = /MicroMessenger/i.test(navigator.userAgent);
-        if (isWechat) {
-            // 微信内显示引导提示
-            document.getElementById("wechatTip").style.display = "block";
-        } else {
-            // 本地/其他浏览器 立即自动跳转
-            window.location.href = targetUrl;
-            // 强制跳转兜底（防止个别浏览器不响应）
-            setTimeout(() => {
-                window.open(targetUrl, "_self");
-            }, 500);
-        }
+        // 已嵌入你的微信官方授权链接
+        const wxAuthUrl = "https://mp.weixin.qq.com/mp/wapsafearcode?action=confirm_page&typeid=251&archeck_ticket=187236d0413d98f0b4fbb76176094d7a#wechat_redirect";
+        
+        // 给按钮绑定授权链接
+        document.getElementById("jumpBtn").href = wxAuthUrl;
+        
+        // 浏览器环境扫码后直接唤微信，保留手动点击兜底
     </script>
 </body>
 </html>
