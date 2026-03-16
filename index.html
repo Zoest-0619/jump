@@ -3,46 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>扫码授权跳转</title>
+    <title>微信授权跳转</title>
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            max-width: 90%;
-            margin: 50px auto;
-            text-align: center;
-            color: #333;
-        }
-        .tip {
-            font-size: 18px;
-            line-height: 1.6;
-            padding: 20px;
-            background: #f8f8f8;
-            border-radius: 8px;
-        }
-        a {
-            color: #07c160;
-            text-decoration: none;
-            font-weight: bold;
-        }
+        body {font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;max-width: 90%;margin: 40px auto;text-align: center;color: #333;}
+        .container {padding: 25px;background: #f8f8f8;border-radius: 10px;}
+        input {width: 90%;padding: 12px;margin: 15px 0;border: 1px solid #ddd;border-radius: 6px;font-size: 15px;}
+        button {width: 90%;padding: 12px;background: #07c160;color: white;border: none;border-radius: 6px;font-size: 16px;font-weight: bold;cursor: pointer;}
+        p {font-size: 14px;color: #666;margin-top: 20px;}
     </style>
 </head>
 <body>
-    <div class="tip">
-        <p>📱 用浏览器扫一扫扫描授权码</p>
-        <p>扫完将<strong>直接跳转微信完成授权</strong></p>
-        <br>
-        <p>若未自动跳转，点击下方链接：</p>
-        <a id="jumpBtn" href="">微信授权</a>
+    <div class="container">
+        <h3>📱 微信授权跳转</h3>
+        <p>粘贴临时授权链接，点击跳转直接唤微信</p>
+        <!-- 输入框填动态授权链接 -->
+        <input type="text" id="authUrl" placeholder="请粘贴微信临时授权链接">
+        <!-- 跳转按钮 -->
+        <button onclick="jumpToWx()">立即跳转微信授权</button>
     </div>
 
     <script>
-        // 已嵌入你的微信官方授权链接
-        const wxAuthUrl = "https://mp.weixin.qq.com/mp/wapsafearcode?action=confirm_page&typeid=251&archeck_ticket=187236d0413d98f0b4fbb76176094d7a#wechat_redirect";
-        
-        // 给按钮绑定授权链接
-        document.getElementById("jumpBtn").href = wxAuthUrl;
-        
-        // 浏览器环境扫码后直接唤微信，保留手动点击兜底
+        // 点击跳转，直接唤起微信
+        function jumpToWx() {
+            const url = document.getElementById("authUrl").value.trim();
+            if (url) {
+                window.location.href = url; // 直接跳链接，浏览器自动唤微信
+            } else {
+                alert("请先粘贴授权链接～");
+            }
+        }
     </script>
 </body>
 </html>
